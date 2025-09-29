@@ -1,0 +1,46 @@
+import flet as ft
+
+def main(page: ft.Page):
+    page.title = "📩 Formulário de Contato"
+    page.window_width = 400
+    page.window_height = 500
+    page.vertical_alignment = ft.MainAxisAlignment.START
+
+
+    nome = ft.TextField(label="Nome", width=350)
+    email = ft.TextField(label="Email", width=350)
+    mensagem = ft.TextField(label="Mensagem", width=350, multiline=True, min_lines=3, max_lines=5)
+
+   
+    confirmacao = ft.Text("", color="green", size=16, weight=ft.FontWeight.BOLD)
+
+  
+    def enviar_formulario(e):
+        if nome.value.strip() and email.value.strip() and mensagem.value.strip():
+            confirmacao.value = "✅ Formulário enviado com sucesso!"
+          
+            nome.value = ""
+            email.value = ""
+            mensagem.value = ""
+        else:
+            confirmacao.value = "⚠️ Por favor, preencha todos os campos."
+            confirmacao.color = "red"
+        page.update()
+
+ 
+    botao_enviar = ft.ElevatedButton(text="Enviar", on_click=enviar_formulario)
+
+ 
+    page.add(
+        ft.Text("Formulário de Contato", size=22, weight=ft.FontWeight.BOLD),
+        nome,
+        email,
+        mensagem,
+        botao_enviar,
+        confirmacao
+    )
+
+
+ft.app(target=main)
+
+
